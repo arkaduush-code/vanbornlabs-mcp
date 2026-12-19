@@ -1,6 +1,7 @@
 # Van Born Labs MCP
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![Glama MCP Server](https://glama.ai/mcp/servers/arkaduush-code/vanbornlabs-mcp/badge)](https://glama.ai/mcp/servers/arkaduush-code/vanbornlabs-mcp)
 
 A lean, curated [Model Context Protocol](https://modelcontextprotocol.io) server for
 **Van Born Labs**: pay-per-call data and safety tools for AI agents.
@@ -16,16 +17,34 @@ is one search away through two meta tools.
 
 ## Why Van Born Labs
 
-- **Fair Billing.** Failed 5xx calls are not charged.
+- **Pay-per-call.** Starting at $0.005 per call in USDC on Base, Solana, Polygon, Arbitrum, and
+  BNB Smart Chain (BNB Smart Chain on calls of $0.015 or more). No account needed.
+- **Fair Billing.** Failed 5xx calls are not charged (`X-VBL-Charged: false`).
 - **Signed receipts.** Paid calls carry signed cryptographic receipts, verifiable at
   <https://vanbornlabs.com/trust/> or with the free `vbl_receipt_verify` tool.
-- **x402 pay-per-call.** USDC per call on Base, Solana, Polygon or Arbitrum. No account needed.
 - **Prepaid credit keys.** Prefer not to sign each payment? Use a prepaid credit key (`vblc_`).
+  See [Get a credit key](#get-a-credit-key).
+
+## Try it on Glama
+
+- Server listing and MCP Inspector: <https://glama.ai/mcp/servers/arkaduush-code/vanbornlabs-mcp>
+- Live Glama connector: <https://glama.ai/mcp/connectors/com.vanbornlabs/data-tools>
 
 ## Install
 
 `npx -y @vanbornlabs/mcp` (Node.js 18 or newer). Your MCP client normally starts it for you; see
 [Client setup](#client-setup).
+
+## First 60 seconds
+
+No key and no payment needed for this run:
+
+1. **Find a tool.** Run `vbl_search_tools` with a query such as `token risk`. Free.
+2. **See what a paid call costs.** Call a guard like `token_deep_scan` without a key. It returns
+   the x402 payment requirements (networks, amount, receiver) instead of charging you.
+3. **Check a receipt.** Run `vbl_receipt_verify` on a Van Born Labs receipt. Free.
+
+When you are ready for paid calls, pay per call over x402 or [get a credit key](#get-a-credit-key).
 
 ## Toolsets
 
@@ -150,6 +169,34 @@ claude mcp add vanbornlabs -e VBL_CREDITS_KEY=vblc_YOUR_KEY_HERE -- npx -y @vanb
 
 The credit key is optional. Without it, paid tools answer with x402 payment requirements.
 
+## Get a credit key
+
+A prepaid credit key (`vblc_...`) lets your agent make paid calls without signing a payment each
+time. Calls draw down the key's balance.
+
+- **Packs.** $10, $50 or $250 (`packId` `"10"`, `"50"` or `"250"`).
+- **Buy or top up** with USDC over x402. Include `Authorization: Bearer vblc_...` to top up an
+  existing key; leave it out to get a new one.
+
+  ```bash
+  curl -X POST https://vanbornlabs.com/api/x402/v1/credits/packs/topup \
+    -H "Content-Type: application/json" \
+    -d '{"packId":"10"}'
+  ```
+
+- **Check the balance** (free):
+
+  ```bash
+  curl https://vanbornlabs.com/api/x402/v1/credits/balance \
+    -H "Authorization: Bearer vblc_YOUR_KEY_HERE"
+  ```
+
+- **Use the key.** Set `VBL_CREDITS_KEY=vblc_YOUR_KEY_HERE` in your MCP client config (see
+  [Client setup](#client-setup)), or send `Authorization: Bearer vblc_YOUR_KEY_HERE` on direct
+  HTTP calls.
+
+More at <https://vanbornlabs.com/credits/> and <https://vanbornlabs.com/developers/>.
+
 ## Environment variables
 
 | Variable                | Purpose                                                                                         |
@@ -208,6 +255,9 @@ version, so batches are rejected then too. Unknown toolset names exit with code 
 ## Links
 
 - Developer docs: <https://vanbornlabs.com/developers/>
+- Credits: <https://vanbornlabs.com/credits/>
+- Glama server: <https://glama.ai/mcp/servers/arkaduush-code/vanbornlabs-mcp>
+- Glama connector: <https://glama.ai/mcp/connectors/com.vanbornlabs/data-tools>
 - Receipts and trust: <https://vanbornlabs.com/trust/>
 - OpenAPI: <https://vanbornlabs.com/openapi.json>
 - x402 discovery: <https://vanbornlabs.com/.well-known/x402>
