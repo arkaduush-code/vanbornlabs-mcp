@@ -1,0 +1,53 @@
+{
+  "name": "@vanbornlabs/mcp",
+  "version": "1.1.0",
+  "description": "Curated MCP server for Van Born Labs: pre-execution guards, web scraping, change watch, enrichment, document OCR and on-chain signals. x402 USDC pay-per-call or prepaid credits.",
+  "mcpName": "com.vanbornlabs/data-tools",
+  "type": "module",
+  "bin": {
+    "vanbornlabs-mcp": "bin/vanbornlabs-mcp.mjs"
+  },
+  "exports": "./src/lib/cli.mjs",
+  "files": [
+    "bin",
+    "src/lib",
+    "README.md",
+    "LICENSE",
+    "server.json"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "build": "for f in bin/*.mjs src/lib/*.mjs; do node --check \"$f\" || exit 1; done && node bin/vanbornlabs-mcp.mjs --list-toolsets > /dev/null && echo build ok",
+    "format:check": "prettier --check ."
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/arkaduush-code/vanbornlabs-mcp.git"
+  },
+  "bugs": {
+    "url": "https://github.com/arkaduush-code/vanbornlabs-mcp/issues"
+  },
+  "homepage": "https://vanbornlabs.com/developers/",
+  "license": "MIT",
+  "author": "Van Born Labs",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "mcp-server",
+    "x402",
+    "usdc",
+    "ai-agents",
+    "vanbornlabs",
+    "web-scraping",
+    "ocr",
+    "enrichment",
+    "crypto-safety",
+    "onchain"
+  ]
+}

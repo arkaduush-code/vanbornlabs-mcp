@@ -1,0 +1,7 @@
+# The package.json "files" whitelist decides what ships. This is a safety net.
+test/
+BUILD_NOTES.md
+TODO_minor.md
+.prettierrc
+.prettierignore
+*.tgz

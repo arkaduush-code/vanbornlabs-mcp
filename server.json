@@ -1,0 +1,46 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.vanbornlabs/data-tools",
+  "title": "Van Born Labs",
+  "description": "Curated pay-per-call tools for agents: guards, scraping, watch, enrichment, OCR, on-chain signals.",
+  "version": "1.1.0",
+  "websiteUrl": "https://vanbornlabs.com/developers/",
+  "repository": {
+    "url": "https://github.com/arkaduush-code/vanbornlabs-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "registryBaseUrl": "https://registry.npmjs.org",
+      "identifier": "@vanbornlabs/mcp",
+      "version": "1.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "VBL_CREDITS_KEY",
+          "description": "Optional prepaid credit key (vblc_...), sent as Authorization: Bearer",
+          "isRequired": false,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "VBL_TOOLSETS",
+          "description": "Optional comma-separated toolsets: core, guards, scraping, watch, enrichment, docs, market, all",
+          "isRequired": false,
+          "isSecret": false,
+          "format": "string",
+          "default": "core"
+        }
+      ]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://vanbornlabs.com/mcp"
+    }
+  ]
+}

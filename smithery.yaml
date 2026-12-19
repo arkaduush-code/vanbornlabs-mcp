@@ -1,0 +1,24 @@
+# Smithery configuration: https://smithery.ai/docs/build/project-config
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties:
+      creditsKey:
+        type: string
+        description: Optional prepaid credit key (vblc_...). Sent as Authorization Bearer on tool calls.
+      toolsets:
+        type: string
+        default: core
+        description: "Comma-separated toolsets: core, guards, scraping, watch, enrichment, docs, market, all"
+  commandFunction: |-
+    (config) => ({
+      command: "npx",
+      args: ["-y", "@vanbornlabs/mcp"],
+      env: {
+        ...(config.creditsKey ? { VBL_CREDITS_KEY: config.creditsKey } : {}),
+        VBL_TOOLSETS: config.toolsets || "core",
+      },
+    })
+  exampleConfig:
+    toolsets: core
