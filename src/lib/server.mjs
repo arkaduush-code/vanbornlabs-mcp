@@ -141,9 +141,10 @@ function textResult(obj, isError = false) {
 
 export function buildInstructions(toolsets) {
   return [
-    `Van Born Labs: curated pay-per-call data and safety tools for agents. Loaded toolsets: ${toolsets.join(", ")}.`,
-    "The listed tools are a curated subset. Use vbl_search_tools to find any tool in the full Van Born Labs catalog and vbl_call_tool to run it by exact name.",
-    'Payment: paid tools accept x402 USDC pay-per-call on Base, Solana, Polygon or Arbitrum, or a prepaid credit key (vblc_) set as VBL_CREDITS_KEY. Without payment, a paid call returns the x402 payment requirements in result._meta["x402/error"].',
+    `Van Born Labs offers 1,500+ live endpoints including Safe Zone pre-execution guards. Loaded toolsets: ${toolsets.join(", ")}.`,
+    "The listed tools are a curated subset. Search the remote catalog for free with vbl_search_tools and run a result by exact name with vbl_call_tool.",
+    "Pay per call without signup on 6 chains / 7 payment rails. Use x402 USDC on Base, Solana, Arbitrum One, Polygon or Arc Mainnet, USDG on Robinhood Chain, or EURC on Arc Mainnet.",
+    'For prepaid billing, set VBL_CREDITS_KEY to a credit key (vblc_). Without payment, a paid call returns the x402 payment requirements in result._meta["x402/error"].',
     "Fair Billing: failed 5xx calls are not charged.",
     `Paid calls carry signed cryptographic receipts, verifiable at ${TRUST_URL} or with vbl_receipt_verify.`,
     "Results are informational data only. Not financial advice.",

@@ -3,14 +3,21 @@ startCommand:
   type: stdio
   configSchema:
     type: object
+    title: Van Born Labs MCP
+    description: >-
+      Discover 1,500+ live endpoints including Safe Zone pre-execution guards.
+      Pay per call with zero-signup x402 stablecoins on 6 chains / 7 payment rails
+      or use prepaid credits.
     properties:
       creditsKey:
         type: string
-        description: Optional prepaid credit key (vblc_...). Sent as Authorization Bearer on tool calls.
+        description: Optional prepaid credit key sent via VBL_CREDITS_KEY for paid calls.
       toolsets:
         type: string
         default: core
-        description: "Comma-separated toolsets: core, guards, scraping, watch, enrichment, docs, market, all"
+        description: >-
+          Filter curated toolsets with a comma-separated list of core, guards, scraping,
+          watch, enrichment, docs, market or all. Free vbl_search_tools discovery is always available.
   commandFunction: |-
     (config) => ({
       command: "npx",

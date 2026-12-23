@@ -11,7 +11,7 @@ export const META_TOOLS = [
     name: SEARCH_TOOL,
     title: "Search Van Born Labs Tools",
     description:
-      "Search the full Van Born Labs catalog by keyword when no listed tool fits. Returns a short ranked list with name, description, price in USD, parameters (* = required) and toolset. Run a result with vbl_call_tool. Free.",
+      "Search the configured remote catalog by keyword when no listed tool fits. Returns a short ranked list with name, description, price in USD, parameters (* = required) and toolset. Run a result with vbl_call_tool. Free.",
     inputSchema: {
       type: "object",
       properties: {
@@ -55,7 +55,7 @@ export const META_TOOLS = [
     name: CALL_TOOL,
     title: "Call Any Van Born Labs Tool",
     description:
-      "Run any tool from the full Van Born Labs catalog by exact name, usually one found with vbl_search_tools. Returns the tool result unchanged, including x402 payment requirements when payment is needed. Paid tools are charged at their listed price.",
+      "Run a tool from the configured remote catalog by exact name, usually one found with vbl_search_tools. Returns the tool result unchanged, including x402 payment requirements when payment is needed. Paid tools are charged at their listed price.",
     inputSchema: {
       type: "object",
       properties: {

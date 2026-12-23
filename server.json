@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.vanbornlabs/data-tools",
   "title": "Van Born Labs",
-  "description": "Curated pay-per-call tools for agents: guards, scraping, watch, enrichment, OCR, on-chain signals.",
+  "description": "1,500+ live endpoints, Safe Zone guards. x402 on 6 chains / 7 payment rails or prepaid credits.",
   "version": "1.1.0",
   "websiteUrl": "https://vanbornlabs.com/developers/",
   "repository": {
@@ -21,14 +21,14 @@
       "environmentVariables": [
         {
           "name": "VBL_CREDITS_KEY",
-          "description": "Optional prepaid credit key (vblc_...), sent as Authorization: Bearer",
+          "description": "Optional prepaid credit key. Without a key, paid calls support zero-signup x402 stablecoin payments in USDC, USDG or EURC.",
           "isRequired": false,
           "isSecret": true,
           "format": "string"
         },
         {
           "name": "VBL_TOOLSETS",
-          "description": "Optional comma-separated toolsets: core, guards, scraping, watch, enrichment, docs, market, all",
+          "description": "Filter curated toolsets with a comma-separated list of core, guards, scraping, watch, enrichment, docs, market or all. Free vbl_search_tools discovery is always available.",
           "isRequired": false,
           "isSecret": false,
           "format": "string",

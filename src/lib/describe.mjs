@@ -1,11 +1,11 @@
 // Description cleanup and price formatting.
 
 const BOILERPLATE = [
-  // "Price $0.004 per call (x402, USDC on Base, Solana, Polygon or Arbitrum)."
+  // Price with an optional parenthesized payment description or legacy network list.
   /\bPrice(?:\s+is)?\s*:?\s*\$\s?\d+(?:\.\d+)?(?:\s*USDC)?(?:\s+per\s+call)?(?:\s*\([^)]*\))?(?:\s+(?:in\s+)?(?:USDC\s+)?on\s+Base,?\s+Solana,?\s+Polygon,?\s+(?:or\s+|and\s+)?Arbitrum)?\s*\.?/gi,
   // "$0.005 per call."
   /(?:^|\s)\$\s?\d+(?:\.\d+)?\s+per\s+call\s*\.?/gi,
-  // "USDC on Base, Solana, Polygon, Arbitrum."
+  // Standalone network list in legacy descriptions.
   /\b(?:Paid\s+in\s+)?USDC\s+on\s+Base,?\s+Solana,?\s+Polygon,?\s+(?:or\s+|and\s+)?Arbitrum\s*\.?/gi,
   // The generic disclaimer carries no tool-specific meaning, so it goes.
   /\bInformational\s+data\s+only\s*\.?/gi,

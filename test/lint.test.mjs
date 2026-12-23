@@ -23,6 +23,23 @@ function walk(dir, out = []) {
 
 const FILES = walk(ROOT).map((p) => ({ path: relative(ROOT, p), text: readFileSync(p, "utf8") }));
 
+// Only the public router links and the stable catalog floor belong in published copy.
+const ROUTER_HOST = ["x402", "ware", "house.com"].join("");
+const ROUTER_LINKS = [
+  `[${ROUTER_HOST}](https://${ROUTER_HOST})`,
+  `POST https://${ROUTER_HOST}/api/v2/route`,
+  `https://${ROUTER_HOST}/api/telemetry.json`,
+];
+const CATALOG_FLOOR = "1," + "500+ live endpoints";
+const PUBLIC_COPY = [
+  "README.md",
+  "package.json",
+  "glama.json",
+  "server.json",
+  "smithery.yaml",
+  "src/lib/server.mjs",
+];
+
 // Built from fragments so this file does not contain the words it forbids.
 const FORBIDDEN_WORDS = [
   ["x402", "ware", "house"],
@@ -40,9 +57,10 @@ const CODE_NAMES = [
   new RegExp(["\\bpack", "\\d+_"].join("")),
 ];
 const LONG_DASHES = new RegExp("[" + String.fromCharCode(0x2013, 0x2014) + "]");
-// Catalog sizes written as "one thousand and something": with a comma, with a plus sign, or
-// followed by "tools" / "endpoints". A regex quantifier such as {1,128} is not a count.
+// Reject obsolete tool totals and unstable four-digit catalog sizes.
+// A regex quantifier such as {1,128} is not a count.
 const CATALOG_COUNTS = [
+  /\b(?:50|51|1\d{3})\+?\s+(?:live\s+)?(?:tools|endpoints|apis)\b/i,
   /(?<![{\d])\b1,\d{3}\b(?!})/,
   /\b1[.\s]?\d{3}\+/,
   /\b1\d{3}\s*(?:\+\s*)?(?:tools|endpoints|apis|paid)\b/i,
@@ -70,7 +88,14 @@ describe("repository copy rules", () => {
   test("no forbidden words or internal codenames", () => {
     const bad = [];
     for (const f of FILES) {
-      const lower = f.text.toLowerCase();
+      let copy = f.text;
+      if (f.path === "README.md") {
+        for (const link of ROUTER_LINKS) {
+          assert.ok(copy.includes(link), link);
+          copy = copy.replace(link, "");
+        }
+      }
+      const lower = copy.toLowerCase();
       for (const w of FORBIDDEN_WORDS) if (lower.includes(w)) bad.push(`${f.path}: ${w}`);
       for (const re of CODE_NAMES) if (re.test(f.text)) bad.push(`${f.path}: ${re}`);
     }
@@ -95,12 +120,23 @@ describe("repository copy rules", () => {
     assert.deepEqual(bad, []);
   });
 
-  test("no hardcoded catalog counts", () => {
+  test("public listings use the catalog floor and current payment coverage", () => {
+    for (const path of PUBLIC_COPY) {
+      const copy = FILES.find((f) => f.path === path)?.text;
+      assert.ok(copy, path);
+      for (const phrase of [CATALOG_FLOOR, "Safe Zone", "6 chains / 7 payment rails", "x402"]) {
+        assert.ok(copy.includes(phrase), `${path} missing ${phrase}`);
+      }
+    }
+  });
+
+  test("no stale or exact catalog counts", () => {
     const bad = [];
     for (const f of FILES) {
       if (f.path === "package-lock.json") continue;
+      const copy = PUBLIC_COPY.includes(f.path) ? f.text.replaceAll(CATALOG_FLOOR, "") : f.text;
       for (const re of CATALOG_COUNTS) {
-        const m = f.text.match(re);
+        const m = copy.match(re);
         if (m) bad.push(`${f.path}: ${m[0]}`);
       }
     }
@@ -161,6 +197,13 @@ describe("package metadata", () => {
       "https://vanbornlabs.com/mcp",
       "vbl_search_tools",
       "vbl_call_tool",
+      "`find_tool`",
+      "`search_tools`",
+      "?toolset=all",
+      "`go_guard_preflight`",
+      "`sanctions_screen`",
+      "$0.00",
+      "24h telemetry",
       "VBL_CREDITS_KEY",
       "x402/payment",
       "Fair Billing",

@@ -3,27 +3,57 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Glama MCP Server](https://glama.ai/mcp/servers/arkaduush-code/vanbornlabs-mcp/badge)](https://glama.ai/mcp/servers/arkaduush-code/vanbornlabs-mcp)
 
-A lean, curated [Model Context Protocol](https://modelcontextprotocol.io) server for
-**Van Born Labs**: pay-per-call data and safety tools for AI agents.
+The Van Born Labs [Model Context Protocol](https://modelcontextprotocol.io) server gives AI agents
+access to **1,500+ live endpoints** for Safe Zone pre-execution guards, web scraping, change
+monitoring, enrichment, document OCR and on-chain signals.
 
-It runs locally over stdio and shows your client a short list of hand-picked tools, not the full
-Van Born Labs catalog. Each call goes to the Van Born Labs remote MCP endpoint. Every other tool
-is one search away through two meta tools.
+- **Free discovery.** Start with the compact `core` toolset, filter with `--toolsets` or search
+  the full catalog with `find_tool` and `search_tools` on the remote server.
+- **Hybrid billing.** Pay per call with x402 stablecoins on **6 chains / 7 payment rails** with
+  zero signup, or use a [prepaid credit key](#get-a-credit-key) via `VBL_CREDITS_KEY`.
+- **Local setup.** The package runs over stdio with zero runtime dependencies and forwards calls
+  to Van Born Labs. Bundled definitions keep listing and search available during an outage.
 
-- **Curated by default.** A focused `core` set, plus six themed toolsets you can turn on.
-- **Full reach.** `vbl_search_tools` and `vbl_call_tool` cover the full Van Born Labs catalog.
-- **Zero runtime dependencies.** Plain Node.js 18+, built-in `fetch`, fast `npx` startup.
-- **Resilient.** Bundled tool definitions keep `tools/list` and search working during an outage.
+## Safe Zone pre-execution guards
 
-## Why Van Born Labs
+Before an agent acts, use `go_guard_preflight` for a preflight check, `token_deep_scan` to
+assess token risk, `sentinel_chain_tx_preflight` to simulate an EVM transaction and
+`sanctions_screen` for sanctions screening. The default local toolset includes
+`token_deep_scan` and `sentinel_chain_tx_preflight`. Use catalog search for the other guards.
 
-- **Pay-per-call.** Starting at $0.005 per call in USDC on Base, Solana, Polygon, Arbitrum, and
-  BNB Smart Chain (BNB Smart Chain on calls of $0.015 or more). No account needed.
-- **Fair Billing.** Failed 5xx calls are not charged (`X-VBL-Charged: false`).
-- **Signed receipts.** Paid calls carry signed cryptographic receipts, verifiable at
-  <https://vanbornlabs.com/trust/> or with the free `vbl_receipt_verify` tool.
-- **Prepaid credit keys.** Prefer not to sign each payment? Use a prepaid credit key (`vblc_`).
-  See [Get a credit key](#get-a-credit-key).
+## Free discovery and routing
+
+On the **remote MCP server**, `find_tool` and `search_tools` search all 1,500+ live endpoints
+for free. Use <https://vanbornlabs.com/mcp?toolset=all> to list the full catalog.
+
+In the **local stdio package**, use the free `vbl_search_tools` to search the catalog returned
+by the configured remote. Run a result by exact name with `vbl_call_tool`. To search the full
+listing from stdio, set `VBL_MCP_URL=https://vanbornlabs.com/mcp?toolset=all`. The local
+`--toolsets all` flag lists every curated toolset.
+
+Van Born Labs operates the **[x402warehouse.com](https://x402warehouse.com) Smart Router**.
+Discover endpoints and route requests for **$0.00** with
+`POST https://x402warehouse.com/api/v2/route`. View
+[live public 24h telemetry](https://x402warehouse.com/api/telemetry.json) as JSON.
+Paid endpoints still charge their listed price when called.
+
+## x402 payments and prepaid credits
+
+For zero-signup pay-per-call billing, choose a stablecoin and network from the x402 payment
+requirements returned by the endpoint. Arc Mainnet supports two payment rails.
+
+| Chain           | Stablecoin | Network ID (CAIP-2)                       |
+| --------------- | ---------- | ----------------------------------------- |
+| Base            | USDC       | `eip155:8453`                             |
+| Solana          | USDC       | `solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp` |
+| Arbitrum One    | USDC       | `eip155:42161`                            |
+| Polygon         | USDC       | `eip155:137`                              |
+| Robinhood Chain | USDG       | `eip155:4663`                             |
+| Arc Mainnet     | USDC, EURC | `eip155:5042`                             |
+
+With a prepaid credit key, calls draw from your balance without a signature for each payment.
+**Fair Billing** means failed 5xx calls are not charged (`X-VBL-Charged: false`).
+Verify signed receipts at <https://vanbornlabs.com/trust/> or with the free `vbl_receipt_verify`.
 
 ## Try it on Glama
 
@@ -121,7 +151,7 @@ Always listed, whatever toolsets you pick.
 
 | Tool                 | Purpose                                                                                                                                                                                      |
 | -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `vbl_search_tools`   | Ranked keyword search over the full catalog. `query`, optional `category` (toolset or name prefix), `max_price_usd`, `limit` (default 10, max 50). Free.                                     |
+| `vbl_search_tools`   | Ranked keyword search of the remote catalog. `query`, optional `category` (toolset or name prefix), `max_price_usd`, `limit` (default 10, max 50). Free.                                     |
 | `vbl_call_tool`      | Run any catalog tool by exact name: `{ "name": "...", "arguments": { ... } }`. Returns the result unchanged, payment requirements included. Can run any tool, so it is not marked read-only. |
 | `vbl_receipt_verify` | Verify a signed Van Born Labs receipt. Free.                                                                                                                                                 |
 
@@ -239,10 +269,9 @@ The remote decides whether a call needs payment. In order of precedence:
 
 ## Native remote option
 
-Clients that support remote Streamable HTTP servers can connect straight to
-`https://vanbornlabs.com/mcp`. It lists the full catalog in one `tools/list`, which some
-clients handle poorly; this package gives you a curated view instead. To keep the 1.0.0
-transparent bridge behavior, run with `--proxy` or `VBL_PROXY=1`.
+Streamable HTTP clients can connect to `https://vanbornlabs.com/mcp` for the default toolset
+or `https://vanbornlabs.com/mcp?toolset=all` for the full catalog. To pass the remote listing
+through stdio unchanged, run with `--proxy` or `VBL_PROXY=1`.
 
 ## Command line
 

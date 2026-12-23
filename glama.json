@@ -1,4 +1,5 @@
 {
   "$schema": "https://glama.ai/mcp/schemas/server.json",
+  "description": "Van Born Labs offers 1,500+ live endpoints including Safe Zone pre-execution guards. Discover tools for free with find_tool and search_tools. Pay per call with x402 stablecoins on 6 chains / 7 payment rails or use prepaid credits.",
   "maintainers": ["arkaduush-code"]
 }

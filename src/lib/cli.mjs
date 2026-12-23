@@ -34,7 +34,7 @@ export function helpText() {
     "  --toolsets <list>   Comma-separated toolsets to load (default: core). Repeatable.",
     `                      One of: ${TOOLSET_NAMES.join(", ")}`,
     "  --list-toolsets     Print every toolset and its tools, then exit",
-    "  --proxy             Transparent bridge to the remote (1.0.0 behavior, full catalog)",
+    "  --proxy             Pass through the remote listing (use ?toolset=all for all endpoints)",
     "  --version, -v       Print the version and exit",
     "  --help, -h          Print this help and exit",
     "",
